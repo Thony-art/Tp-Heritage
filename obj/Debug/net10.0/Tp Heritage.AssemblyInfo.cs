@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Tp Heritage")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f2585338cba2519b827b61603363d2f27a7b301c")]
 [assembly: System.Reflection.AssemblyProductAttribute("Tp Heritage")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Tp Heritage")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
