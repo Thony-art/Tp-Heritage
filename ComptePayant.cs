@@ -1,76 +1,31 @@
 using System;
 
-public class ComptePayant
+public class ComptePayant : Compte
 {
-    private int numero;
-    private string nom;
-    private double solde;
     private double commission;
     private int nombreOperations;
 
     // Constructeur
     public ComptePayant(int numero, string nom, double solde, double commission)
+        : base(numero, nom, solde)
     {
-        this.numero = numero;
-        this.nom = nom;
-        this.solde = solde;
         this.commission = commission;
         this.nombreOperations = 0;
     }
 
-    // Getters
-    public int GetNumero()
-    {
-        return numero;
-    }
+    // Getter pour commission et nombreOperations
+    public double GetCommission() => commission;
+    public int GetNombreOperations() => nombreOperations;
 
-    public string GetNom()
-    {
-        return nom;
-    }
+    // Setter pour commission
+    public void SetCommission(double commission) => this.commission = commission;
 
-    public double GetSolde()
-    {
-        return solde;
-    }
-
-    public double GetCommission()
-    {
-        return commission;
-    }
-
-    public int GetNombreOperations()
-    {
-        return nombreOperations;
-    }
-
-    // Setters
-    public void SetNumero(int numero)
-    {
-        this.numero = numero;
-    }
-
-    public void SetNom(string nom)
-    {
-        this.nom = nom;
-    }
-
-    public void SetSolde(double solde)
-    {
-        this.solde = solde;
-    }
-
-    public void SetCommission(double commission)
-    {
-        this.commission = commission;
-    }
-
-    // Méthodes
-    public void Crediter(double montant)
+    // Méthodes spécifiques
+    public new void Crediter(double montant)
     {
         if (montant > 0)
         {
-            solde += (montant - commission);
+            SetSolde(GetSolde() + montant - commission);
             nombreOperations++;
         }
         else
@@ -79,11 +34,11 @@ public class ComptePayant
         }
     }
 
-    public void Debiter(double montant)
+    public new void Debiter(double montant)
     {
-        if (montant > 0 && solde >= (montant + commission))
+        if (montant > 0 && GetSolde() >= montant + commission)
         {
-            solde -= (montant + commission);
+            SetSolde(GetSolde() - (montant + commission));
             nombreOperations++;
         }
         else
@@ -92,12 +47,9 @@ public class ComptePayant
         }
     }
 
-    public void Afficher()
+    public new void Afficher()
     {
-        Console.WriteLine("Compte Payant - Numéro: " + numero +
-                          ", Nom: " + nom +
-                          ", Solde: " + solde +
-                          ", Commission: " + commission);
+        Console.WriteLine($"Compte Payant - Numéro: {GetNumero()}, Nom: {GetNom()}, Solde: {GetSolde()}, Commission: {commission}");
     }
 
     public void AfficherNombreOperations()

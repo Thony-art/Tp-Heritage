@@ -1,114 +1,65 @@
-namespace tp2;
 using System;
 
-class Compte
+public class Compte
 {
     private int numero;
     private string nom;
     private double solde;
 
-    public int GetNumero()
-    {
-        return numero;
-    }
-
-    public void SetNumero(int numero)
+    // Constructeur
+    public Compte(int numero, string nom, double solde)
     {
         this.numero = numero;
-    }
-
-    public string GetNom()
-    {
-        return nom;
-    }
-
-    public void SetNom(string nom)
-    {
         this.nom = nom;
-    }
-
-    public double GetSolde()
-    {
-        return solde;
-    }
-
-    public void SetSolde(double solde)
-    {
         this.solde = solde;
     }
 
-    public bool Crediter(double montant)
-    {
-        if (montant <= 0)
-        {
-            Console.WriteLine("Erreur : le montant à créditer doit être strictement positif.");
-            return false;
-        }
+    // Getters
+    public int GetNumero() => this.numero;
+    public string GetNom() => this.nom;
+    public double GetSolde() => this.solde;
 
-        solde += montant;
-        return true;
+    // Setters
+    public void SetNumero(int numero) => this.numero = numero;
+    public void SetNom(string nom) => this.nom = nom;
+    public void SetSolde(double solde) => this.solde = solde;
+
+    // Méthodes
+    public void Crediter(double montant)
+    {
+        if (montant > 0)
+            solde += montant;
+        else
+            Console.WriteLine("Montant invalide");
     }
 
-    public bool Debiter(double montant)
+    public virtual void Debiter(double montant)
     {
-        if (montant <= 0)
-        {
-            Console.WriteLine("Erreur : le montant à débiter doit être strictement positif.");
-            return false;
-        }
-
-        // Règle finale du sujet : découvert autorisé jusqu'à -200 €
-        if (solde - montant < -200)
-        {
-            Console.WriteLine("Erreur : débit refusé, découvert maximal dépassé.");
-            return false;
-        }
-
-        solde -= montant;
-        return true;
-    }
-
-    public static bool Transferer(Compte source, Compte destination, double montant)
-    {
-        if (source == null || destination == null)
-        {
-            Console.WriteLine("Erreur : compte source ou destination invalide.");
-            return false;
-        }
-
-        if (montant <= 0)
-        {
-            Console.WriteLine("Erreur : le montant du transfert doit être strictement positif.");
-            return false;
-        }
-
-        if (source == destination)
-        {
-            Console.WriteLine("Erreur : transfert vers le même compte interdit.");
-            return false;
-        }
-
-        bool debitOk = source.Debiter(montant);
-
-        if (!debitOk)
-        {
-            Console.WriteLine("Erreur : transfert refusé car le débit a échoué.");
-            return false;
-        }
-
-        bool creditOk = destination.Crediter(montant);
-
-        if (!creditOk)
-        {
-            Console.WriteLine("Erreur : transfert refusé car le crédit a échoué.");
-            return false;
-        }
-
-        return true;
+        solde -= montant; // découvert autorisé pour compte classique
     }
 
     public void Afficher()
     {
-        Console.WriteLine(numero + " / " + nom + " / " + solde);
+        Console.WriteLine($"Compte - Numéro: {numero}, Nom: {nom}, Solde: {solde}");
+    }
+
+    // Méthode de transfert
+    public void Transferer(Compte destinataire, double montant)
+    {
+        if (destinataire == this)
+        {
+            Console.WriteLine("Impossible de transférer vers le même compte");
+            return;
+        }
+
+        if (montant <= 0 || solde < montant)
+        {
+            Console.WriteLine("Transfert impossible : solde insuffisant ou montant invalide");
+            return;
+        }
+
+        Debiter(montant);
+        destinataire.Crediter(montant);
+        Console.WriteLine($"Transfert de {montant} de {nom} vers {destinataire.GetNom()} effectué");
     }
 }
